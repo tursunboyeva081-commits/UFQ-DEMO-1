@@ -1,0 +1,28 @@
+/* ---------- UFQ ochilish animatsiyasi ---------- */
+#splash{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;color:#fff;cursor:pointer;background:linear-gradient(#03060f 0%,#0a1330 45%,#1b2352 62%,#05081a 62.2%,#090e1d 100%);transition:opacity .6s ease}
+#splash::backdrop{background:#090e1d}
+#splash:focus{outline:0}
+#splash.bye{opacity:0}
+.sp{position:absolute;inset:0;animation:cam 4.2s cubic-bezier(.2,.6,.2,1) both;transform-origin:50% 62%}
+.stars{position:absolute;left:0;right:0;top:0;height:58%;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,#0000),radial-gradient(1px 1px at 28% 61%,#cfe0ff 50%,#0000),radial-gradient(1.5px 1.5px at 44% 14%,#fff 50%,#0000),radial-gradient(1px 1px at 63% 37%,#fff 50%,#0000),radial-gradient(2px 2px at 81% 18%,#ffe9c4 50%,#0000),radial-gradient(1px 1px at 91% 55%,#fff 50%,#0000),radial-gradient(1px 1px at 7% 78%,#fff 50%,#0000),radial-gradient(1px 1px at 72% 76%,#cfe0ff 50%,#0000);animation:twinkle 1.8s ease-in-out infinite alternate}
+.sky{position:absolute;left:0;right:0;top:0;height:62%;overflow:hidden}
+.sun{position:absolute;left:50%;bottom:0;width:150vmin;height:150vmin;margin-left:-75vmin;border-radius:50%;background:radial-gradient(circle,#fff6d6 0,#ffd45c 7%,#ff8a3d99 17%,#c0408055 31%,#4350b822 47%,#0000 66%);transform:translateY(85%) scale(.4);opacity:0;animation:rise 2.6s .25s cubic-bezier(.16,.8,.24,1) forwards}
+.word{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.04em;margin:0;font:800 clamp(88px,30vw,190px)/1.08 Bricolage Grotesque,system-ui,sans-serif;letter-spacing:-.02em;overflow:hidden;padding-top:.1em}
+.word span{display:block;padding-bottom:.17em;background:linear-gradient(105deg,#fff 38%,#ffd45c 47%,#fff 56%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(105%);animation:up 1.1s cubic-bezier(.18,1.25,.35,1) forwards,shine 1.3s 2s ease-in-out forwards}
+.word span:nth-child(1){animation-delay:.8s,2s}.word span:nth-child(2){animation-delay:.96s,2.1s}.word span:nth-child(3){animation-delay:1.12s,2.2s}
+.line{position:absolute;left:0;right:0;top:62%;height:2px;margin-top:-1px;background:linear-gradient(90deg,#0000,#ffb347 25%,#fff8e1 50%,#ffb347 75%,#0000);box-shadow:0 0 18px 3px #ff9d3d88;transform:scaleX(0);animation:draw 1.1s .1s cubic-bezier(.7,0,.2,1) forwards}
+.sea{position:absolute;left:50%;top:calc(62% + 72px);width:90vmin;height:26vh;transform:translateX(-50%);background:repeating-linear-gradient(#ffc46b66 0 2px,#0000 2px 11px);-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,#0000 75%);mask:radial-gradient(50% 100% at 50% 0,#000,#0000 75%);opacity:0;animation:fadein 1.4s 1.1s forwards,wave 1.6s linear infinite}
+.tag{position:absolute;left:0;right:0;top:calc(62% + 34px);margin:0;text-align:center;font:500 clamp(12px,3.6vw,17px) Onest,system-ui,sans-serif;text-transform:uppercase;color:#e8ecf7;opacity:0;animation:tag 1.1s 1.8s cubic-bezier(.2,.7,.2,1) forwards}
+.load{position:absolute;left:50%;bottom:calc(46px + env(safe-area-inset-bottom,0px));width:120px;height:3px;margin-left:-60px;border-radius:3px;background:#ffffff22;overflow:hidden}
+.load::after{content:"";position:absolute;inset:0;background:#ffde02;transform-origin:left;transform:scaleX(0);animation:draw 3.4s .2s linear forwards}
+#intro[open]{animation:fadein .7s ease both}
+@keyframes cam{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes rise{to{transform:translateY(50%) scale(1);opacity:1}}
+@keyframes up{to{transform:translateY(0)}}
+@keyframes shine{to{background-position:0 0}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes wave{to{background-position:0 11px}}
+@keyframes tag{from{opacity:0;letter-spacing:.7em;transform:translateY(10px)}to{opacity:1;letter-spacing:.22em;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash *::after,#intro[open]{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#splash{transition:none}}
